@@ -57,14 +57,21 @@ Os dados sintéticos do Blender entram na etapa [1], como pré-treino ou complem
 ## Como começar
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
-cd pose-claudicacao-bovinos
+git clone https://github.com/Mabynha20/detec-o-com-pytorch.git
+cd detec-o-com-pytorch
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Sem GPU em casa? Use o **Google Colab** (GPU gratuita) para os treinos e mantenha o código aqui no repositório.
+Sem GPU em casa? Abra `notebooks/treino_colab.ipynb` no **Google Colab** (GPU gratuita): ele baixa os dados, treina e avalia.
+
+Com GPU local, depois de preparar os dados (`docs/04-datasets.md`):
+
+```bash
+python -m src.pose.train --out experiments/E1-real
+python -m src.pose.evaluate experiments/E1-real/last.pt
+```
 
 ## Equipe
 
