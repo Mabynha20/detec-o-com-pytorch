@@ -1,1 +1,78 @@
-# detec-o-com-pytorch
+# Pose e Claudicação em Bovinos com Dados Sintéticos 3D
+
+Projeto de pesquisa em visão computacional para **detectar sinais precoces de claudicação (manqueira) em bovinos a partir de vídeo**, usando **estimativa de pose (keypoints)** em PyTorch e **dados sintéticos gerados no Blender** para compensar a falta de dados reais rotulados.
+
+> Status: em planejamento (dezembro/2026). Primeira meta: resultado preliminar até 18/01/2027.
+
+## Pergunta de pesquisa
+
+Treinar com imagens sintéticas do Blender melhora a estimativa de pose e a detecção de claudicação em vídeos reais de bovinos, em comparação com treinar apenas com poucos dados reais rotulados?
+
+## Visão geral do pipeline
+
+```
+Vídeo do animal
+   │
+   ▼
+[1] Estimativa de pose (PyTorch)  →  keypoints por quadro (cabeça, dorso, patas...)
+   │
+   ▼
+[2] Features do andar (álgebra linear)  →  ângulos, curvatura do dorso, balanço da cabeça, passo, PCA
+   │
+   ▼
+[3] Classificador temporal (PyTorch)  →  andar normal × alterado
+```
+
+Os dados sintéticos do Blender entram na etapa [1], como pré-treino ou complemento dos dados reais.
+
+## Estrutura do repositório
+
+```
+├── README.md              ← você está aqui
+├── CONTRIBUTING.md        ← como trabalhar em dupla (branches, commits, PRs)
+├── requirements.txt       ← bibliotecas Python
+├── docs/
+│   ├── 01-proposta-de-pesquisa.md
+│   ├── 02-cronograma.md
+│   ├── 03-divisao-de-tarefas.md
+│   ├── 04-datasets.md
+│   ├── 05-metodologia-e-experimentos.md
+│   ├── 06-referencias.md
+│   ├── 07-guia-de-estudos.md
+│   └── 08-diario-de-bordo.md
+├── data/                  ← dados (NÃO vão para o GitHub, ver .gitignore)
+│   ├── raw/               ← dados originais baixados
+│   ├── processed/         ← dados tratados
+│   └── synthetic/         ← imagens geradas no Blender
+├── notebooks/             ← experimentos exploratórios (Jupyter/Colab)
+├── src/
+│   ├── pose/              ← treino e avaliação do modelo de pose
+│   ├── gait/              ← extração de features do andar e classificador
+│   └── synthetic/         ← scripts de geração/conversão de dados sintéticos
+├── blender/               ← arquivos e scripts do Blender
+├── experiments/           ← configs e resultados de cada experimento
+└── paper/                 ← rascunho do artigo
+```
+
+## Como começar
+
+```bash
+git clone <URL-DO-REPOSITORIO>
+cd pose-claudicacao-bovinos
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Sem GPU em casa? Use o **Google Colab** (GPU gratuita) para os treinos e mantenha o código aqui no repositório.
+
+## Equipe
+
+| Pessoa | Papel principal |
+|---|---|
+| Amabilly Riva Dutra | Pesquisa, modelos de pose (PyTorch), experimentos e artigo |
+| Gabryel | A definir — ver `docs/03-divisao-de-tarefas.md` |
+
+## Licença
+
+MIT (ver `LICENSE`). Os datasets usados têm licenças próprias, ver `docs/04-datasets.md`.

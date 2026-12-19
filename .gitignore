@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Dados e modelos (pesados, não vão para o GitHub)
+data/raw/*
+data/processed/*
+data/synthetic/*
+!data/**/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.zip
+*.mp4
+*.avi
+
+# Blender
+*.blend1
+blender/renders/
+
+# Segredos e sistema
+.env
+.DS_Store
+Thumbs.db
