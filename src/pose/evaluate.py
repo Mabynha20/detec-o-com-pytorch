@@ -13,6 +13,7 @@ from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 from torchvision.ops import box_iou
 
+from src.pose.check_duplicates import file_hash
 from src.pose.dataset import CowPose
 from src.pose.train import build_model
 
@@ -94,6 +95,14 @@ def evaluate(dataset, outputs):
     return metrics
 
 
+def check_unseen(dataset, trained_hashes):
+    """Avaliar com foto usada no treino mede memória, não aprendizado."""
+    trained_hashes = set(trained_hashes)
+    seen = [i["file_name"] for i in dataset.images if file_hash(dataset.image_dir / i["file_name"]) in trained_hashes]
+    if seen:
+        raise ValueError(f"{len(seen)} fotos desta avaliação foram usadas no treino, ex.: {seen[0]}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("checkpoint")
@@ -105,6 +114,7 @@ if __name__ == "__main__":
     state = torch.load(args.checkpoint, map_location="cpu")
     if state["keypoints"] != dataset.keypoints:
         raise ValueError(f"O modelo foi treinado com outros pontos: {state['keypoints']}")
+    check_unseen(dataset, state["image_hashes"])
     model = build_model(len(dataset.keypoints), pretrained=False)
     model.load_state_dict(state["model"])
     model.to("cuda" if torch.cuda.is_available() else "cpu")

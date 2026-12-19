@@ -17,6 +17,7 @@ from torchvision.models.detection.backbone_utils import resnet_fpn_backbone
 from torchvision.models.detection.faster_rcnn import FastRCNNPredictor
 from torchvision.models.detection.keypoint_rcnn import KeypointRCNNPredictor
 
+from src.pose.check_duplicates import file_hash
 from src.pose.dataset import CowPose, collate
 
 
@@ -65,6 +66,8 @@ def train(model, dataset, out, epochs=10, batch_size=4, lr=0.005, workers=2, see
         start = state["epoch"]
         print(f"Continuando depois da época {start}")
 
+    # Vai no checkpoint para o evaluate.py recusar fotos usadas no treino.
+    hashes = [file_hash(dataset.image_dir / i["file_name"]) for i in dataset.images]
     model.train()
     for epoch in range(start, epochs):
         torch.manual_seed(seed + epoch)  # cada época é reproduzível, mesmo depois de continuar
@@ -86,14 +89,15 @@ def train(model, dataset, out, epochs=10, batch_size=4, lr=0.005, workers=2, see
         print(f"época {epoch + 1}/{epochs} completa, loss média {total_loss / len(loader):.3f}", flush=True)
         # Grava em outro arquivo e troca no fim: uma queda no meio não estraga o último checkpoint.
         torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "schedule": schedule.state_dict(),
-                    "epoch": epoch + 1, "epochs": epochs, "keypoints": dataset.keypoints}, out / "tmp.pt")
+                    "epoch": epoch + 1, "epochs": epochs, "keypoints": dataset.keypoints,
+                    "image_hashes": hashes}, out / "tmp.pt")
         (out / "tmp.pt").replace(checkpoint)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    parser.add_argument("--annotations", default="data/raw/mount-cattle/annotations/train.json")
+    parser.add_argument("--annotations", default="data/raw/mount-cattle/annotations/train-scene.json")
     parser.add_argument("--images", default="data/raw/mount-cattle/images")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=4)

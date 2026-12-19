@@ -3,7 +3,7 @@
 ## Etapa 1 — Estimativa de pose (PyTorch)
 
 - Modelo de partida: **Keypoint R-CNN** do `torchvision`, pré-treinado e ajustado para os keypoints de bovinos.
-- Divisão dos dados: treino / validação / teste, sempre com o **mesmo teste real** para todos os experimentos: as vacas do AP-10K, que nunca entram no treino (ver `04-datasets.md`).
+- Divisão dos dados: treino / validação / teste, sempre com o **mesmo teste real** para todos os experimentos: as vacas do AP-10K, que nunca entram no treino (ver `04-datasets.md`). O `evaluate.py` recusa, pelo hash, qualquer foto usada no treino do modelo.
 - Métricas:
   - **PCK** (Percentage of Correct Keypoints): % de pontos previstos a menos de uma distância limite do ponto real. Usamos 5% e 10% do maior lado da caixa do animal, e uma vaca não detectada conta como todos os pontos errados.
   - **OKS / mAP** (padrão COCO): similaridade entre pose prevista e real, ajustada pelo tamanho do animal.

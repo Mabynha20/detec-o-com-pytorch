@@ -56,6 +56,6 @@ def collate(batch):
 if __name__ == "__main__":
     # Conta os dados: python -m src.pose.dataset [arquivo.json ...]
     root = Path("data/raw/mount-cattle/annotations")
-    for path in sys.argv[1:] or [root / "train.json", root / "val.json", root / "test.json"]:
+    for path in sys.argv[1:] or [root / "train-scene.json", root / "val-scene.json"]:
         dataset = CowPose(path, "")
         print(f"{path}: {len(dataset)} imagens, {sum(map(len, dataset.anns.values()))} vacas")

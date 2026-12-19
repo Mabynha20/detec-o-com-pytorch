@@ -25,17 +25,21 @@ Todos os dados convertidos para o **formato COCO keypoints** (JSON com `images`,
 
 1. Baixar: `hf download eelianafang/MOUNT-Cattle --repo-type dataset --local-dir data/raw/mount-cattle` (o comando `hf` vem com `pip install huggingface_hub`).
 2. Extrair `train.json`, `val.json` e `test.json` de `annotations/COCO.zip` para `data/raw/mount-cattle/annotations/`.
-3. Contar: `python -m src.pose.dataset`
+3. Refazer a divisão por cena: `python -m src.pose.split_by_scene`
+4. Contar: `python -m src.pose.dataset`
+5. Depois de montar o teste com o AP-10K (abaixo), conferir se há fotos iguais entre os conjuntos: `python -m src.pose.check_duplicates`
 
-| Divisão original | Imagens | Vacas |
+| Divisão por cena (a que usamos) | Imagens | Vacas |
 |---|---|---|
-| Treino | 3427 | 4060 |
-| Validação | 428 | 520 |
-| Teste | 429 | 519 |
+| Treino (`train-scene.json`) | 3854 | 4579 |
+| Validação (`val-scene.json`) | 430 | 520 |
 
 Cuidados:
 
-- **Vazamento entre treino e teste:** a divisão original mistura quadros do mesmo vídeo. Por comparação automática, pelo menos 106 das 429 imagens de teste têm uma quase igual no treino, e deve haver mais. Não usar esse teste para o resultado final.
+- **Regra do projeto:** a mesma foto nunca pode estar no treino e na avaliação. O mesmo animal em outra foto pode.
+- **Conferência de 2026-12-19:** comparando bytes, dimensões, hash do arquivo e hash dos pixels, há 0 fotos iguais entre treino, validação e teste.
+- **Não usar a divisão original:** ela tem 7 fotos do treino repetidas byte a byte na validação e no teste, e espalha quadros do mesmo vídeo e cópias espelhadas entre as partes. Das 429 imagens do teste original, 242 (56%) têm uma quase igual no treino.
+- **Validação e teste:** a validação vem das mesmas fazendas do treino e serve para ajustar o modelo. O resultado final é o do AP-10K, que vem de outra fonte.
 - **Vacas sem anotação:** em várias fotos só o animal principal está marcado, o que atrapalha o treino do detector.
 - **Monta:** parte das imagens mostra uma vaca montada em outra, postura que não interessa para o andar.
 
@@ -54,8 +58,9 @@ Cuidados:
 **Montar o conjunto de teste:** `python -m src.pose.ap10k_to_test` junta as vacas de todas as divisões em `cow-test.json`, com os 16 pontos do MOUNT-Cattle.
 
 - São 146 imagens e 240 vacas. Com o arquivo oficial entram também as vacas da divisão de teste dele.
-- Coluna e topo da cabeça não existem no AP-10K, então são avaliados só na validação do MOUNT-Cattle, com a ressalva do vazamento.
+- Coluna e topo da cabeça não existem no AP-10K, então são avaliados só na validação do MOUNT-Cattle, que vem das mesmas fazendas do treino.
 - Nas vacas de pé e de lado, as alturas medianas de pernas e cascos diferem em até 4% da altura do animal entre os dois datasets. No pescoço a diferença é de 8%, então o erro nesse ponto tende a sair um pouco maior.
+- Comparamos as 146 imagens com todo o MOUNT-Cattle, inclusive espelhadas, e nenhuma se repete.
 - Búfalos e bisões ficam de fora, por decisão do projeto.
 
 ## Keypoints a usar

@@ -10,7 +10,7 @@ from PIL import Image
 
 from src.pose.ap10k_to_test import MAPPING
 from src.pose.dataset import CowPose
-from src.pose.evaluate import evaluate, predict
+from src.pose.evaluate import check_unseen, evaluate, predict
 from src.pose.train import build_model, flip, train
 
 NAMES = list(MAPPING)
@@ -66,6 +66,10 @@ class TrainEvaluateTest(unittest.TestCase):
         train(model(), self.dataset, self.root / "out", **options)
         state = torch.load(self.root / "out/last.pt")
         self.assertEqual((state["epoch"], state["keypoints"]), (2, NAMES))
+
+        with self.assertRaisesRegex(ValueError, "2 fotos"):
+            check_unseen(self.dataset, state["image_hashes"])
+        check_unseen(self.dataset, ["hash de outra foto"])
 
         state["epoch"] = 1
         torch.save(state, self.root / "out/last.pt")
