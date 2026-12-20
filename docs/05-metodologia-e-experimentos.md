@@ -7,6 +7,11 @@
 - Métricas:
   - **PCK** (Percentage of Correct Keypoints): % de pontos previstos a menos de uma distância limite do ponto real. Usamos 5% e 10% do maior lado da caixa do animal, e uma vaca não detectada conta como todos os pontos errados.
   - **OKS / mAP** (padrão COCO): similaridade entre pose prevista e real, ajustada pelo tamanho do animal.
+- **Meta da linha de base (E1), definida em 2026-12-20:** **PCK@0.1 ≥ 90%** no teste do AP-10K, com vaca não encontrada contando como erro.
+  - Conta a média de todos os pontos, sem o pescoço, que os dois datasets marcam em lugares diferentes. O artigo mostra também a nota com ele, o PCK@0.05 e o OKS AP.
+  - A meta não muda depois de ver os resultados, e nenhuma foto difícil sai do teste para alcançá-la.
+  - As escolhas (modelo, dados, parâmetros) são feitas na validação. O teste só confirma a versão escolhida.
+  - Ponto de partida (primeiro treino, com as caixas originais): 58,1% no teste e 94,2% na validação.
 
 ## Etapa 2 — Features do andar (álgebra linear)
 

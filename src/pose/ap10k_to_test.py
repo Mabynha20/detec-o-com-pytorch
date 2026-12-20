@@ -17,6 +17,8 @@ MAPPING = {
     "Left_hind_leg_root": 11, "Left_hind_knee": 12, "Left_hind_hoof": 13,
 }
 
+NOT_COWS = {2335}  # búfalo marcado como vaca no AP-10K
+
 
 def remap(keypoints):
     return [v for i in MAPPING.values() for v in (keypoints[3 * i:3 * i + 3] if i is not None else (0, 0, 0))]
@@ -29,7 +31,7 @@ def build(root):
     for path in sorted((root / "annotations").glob("ap10k-*-split1.json")):
         coco = json.loads(path.read_text(encoding="utf-8"))
         cow = next(c["id"] for c in coco["categories"] if c["name"] == "cow")
-        cows = [a for a in coco["annotations"] if a["category_id"] == cow]
+        cows = [a for a in coco["annotations"] if a["category_id"] == cow and a["image_id"] not in NOT_COWS]
         ids = {a["image_id"] for a in cows}
         images += [i for i in coco["images"] if i["id"] in ids]
         for a in cows:
