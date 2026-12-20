@@ -7,6 +7,7 @@
 | Dataset | O que tem | Uso no projeto | Licença | Link |
 |---|---|---|---|---|
 | **MOUNT-Cattle + NWAFU-Cattle** | Só bovinos (leiteiros e de corte, na China), 16 keypoints em COCO, com coluna | Treino do modelo de pose | A página diz MIT, mas o README não define e o artigo aparece como CC BY-NC-SA 4.0: confirmar com os autores | https://huggingface.co/datasets/eelianafang/MOUNT-Cattle |
+| **APTv2** | Vídeos de 30 espécies, com os mesmos 17 pontos do AP-10K. Usamos só `cow`: 1320 fotos de 88 clipes, com várias raças, incluindo zebus com cupim | Treino do modelo de pose, com alguns vídeos só para validação | Apache-2.0 no repositório oficial; os quadros vêm do YouTube | https://github.com/ViTAE-Transformer/APTv2 |
 | AP-10K | Imagens de animais de várias espécies (inclui bovinos) com keypoints no formato COCO | **Só teste final** (categoria `cow`), nunca treino | CC-BY-4.0 no repositório oficial; o MMPose diz "somente uso não comercial" | https://github.com/AlexTheBad/AP-10K |
 | Animal Kingdom | Vídeos de animais com anotações de pose e comportamento | Testes em vídeo / generalização | conferir | buscar "Animal Kingdom dataset CVPR 2022" |
 | Vídeos de bovinos andando | Vídeos públicos para testar o pipeline do andar | Etapas de features e classificação | conferir | a definir |
@@ -28,7 +29,8 @@ Todos os dados convertidos para o **formato COCO keypoints** (JSON com `images`,
 3. Refazer a divisão por cena: `python -m src.pose.split_by_scene`
 4. Refazer as caixas, para cobrirem a vaca inteira: `python -m src.pose.fix_boxes` (baixa um detector de 167 MB; sem GPU leva horas)
 5. Contar: `python -m src.pose.dataset`
-6. Depois de montar o teste com o AP-10K (abaixo), conferir se há fotos iguais entre os conjuntos: `python -m src.pose.check_duplicates`
+6. Juntar o APTv2 (abaixo).
+7. Depois de montar o teste com o AP-10K (abaixo), conferir se há fotos iguais entre os conjuntos: `python -m src.pose.check_duplicates`
 
 | Divisão por cena (a que usamos) | Imagens | Vacas |
 |---|---|---|
@@ -44,6 +46,20 @@ Cuidados:
 - **Caixas originais ruins:** são só os pontos anotados, com folga fixa de 25 pixels (77% das vacas do treino) ou nenhuma. Ficam frouxas nas imagens pequenas e cortam a vaca nas grandes, por isso o `fix_boxes` as refaz com um detector treinado no COCO.
 - **Vacas sem anotação:** em várias fotos só o animal principal está marcado, o que atrapalha o treino do detector.
 - **Monta:** parte das imagens mostra uma vaca montada em outra, postura que não interessa para o andar.
+
+## Como preparar o APTv2 (1,3 GB)
+
+`python -m src.pose.mix_aptv2` baixa só as vacas, de uma [cópia no Hugging Face](https://huggingface.co/datasets/DenisKochetov/APTv2), e grava em `data/processed/` o treino completo (`train.json`) e a validação (`val-aptv2.json`). Precisa de `pip install huggingface_hub`. No Windows, use uma pasta de caminho curto.
+
+| Conjunto | Imagens | Vacas com pontos |
+|---|---|---|
+| Treino: MOUNT-Cattle + APTv2 | 4934 | 6532 |
+| Validação do APTv2 | 240 | 332 |
+
+- **Validação por vídeo:** quadros do mesmo vídeo ficam todos do mesmo lado.
+- **Espécie:** búfalo é outra categoria. Olhamos uma foto de cada um dos 88 clipes e não há búfalos.
+- **Pescoço e base da cauda:** no treino, usamos só os do APTv2, marcados no mesmo lugar que no AP-10K. Na validação do MOUNT-Cattle, a nota desses dois pontos não vale.
+- **Vacas só com caixa:** entram no treino para ensinar a encontrar a vaca, mas não contam na nota.
 
 ## Como preparar o AP-10K
 

@@ -29,7 +29,7 @@ class CowPoseTest(unittest.TestCase):
         for id, mode, width in [(1, "RGB", 100), (2, "L", 120), (3, "RGB", 100)]:
             Image.new(mode, (width, 80)).save(self.root / f"{id}.jpg")
 
-    def load(self, categories):
+    def load(self, categories, **options):
         path = self.root / "a.json"
         path.write_text(json.dumps({
             "images": [{"id": i, "file_name": f"{i}.jpg"} for i in (1, 2, 3)],
@@ -40,7 +40,7 @@ class CowPoseTest(unittest.TestCase):
                 annotation(7, 3, DOG),
             ],
         }))
-        return CowPose(path, self.root)
+        return CowPose(path, self.root, **options)
 
     def test_keeps_only_valid_cows_and_converts(self):
         dataset = self.load([(COW, "cow"), (DOG, "dog")])
@@ -58,7 +58,9 @@ class CowPoseTest(unittest.TestCase):
             self.load([(DOG, "dog")])
 
     def test_keypoint_rcnn_accepts_batch(self):
-        images, targets = next(iter(DataLoader(self.load([(COW, "cow")]), batch_size=2, collate_fn=collate)))
+        dataset = self.load([(COW, "cow")], without_points=True)
+        self.assertEqual([len(t["boxes"]) for _, t in dataset], [2, 2])
+        images, targets = next(iter(DataLoader(dataset, batch_size=2, collate_fn=collate)))
         model = keypointrcnn_resnet50_fpn(weights=None, weights_backbone=None, num_classes=2,
                                           num_keypoints=len(KEYPOINTS), min_size=96, max_size=128)
         losses = model(list(images), list(targets))

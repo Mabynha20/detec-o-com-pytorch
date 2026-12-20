@@ -97,8 +97,8 @@ def train(model, dataset, out, epochs=10, batch_size=4, lr=0.005, workers=2, see
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True)
-    parser.add_argument("--annotations", default="data/raw/mount-cattle/annotations/train-scene.json")
-    parser.add_argument("--images", default="data/raw/mount-cattle/images")
+    parser.add_argument("--annotations", default="data/processed/train.json")
+    parser.add_argument("--images", default="data/raw")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--lr", type=float, default=0.005)
@@ -106,7 +106,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
-    dataset = CowPose(args.annotations, args.images)
+    dataset = CowPose(args.annotations, args.images, without_points=True)
     Path(args.out).mkdir(parents=True, exist_ok=True)
     Path(args.out, "config.json").write_text(json.dumps(
         {**vars(args), "torch": torch.__version__, "torchvision": torchvision.__version__}, indent=2))

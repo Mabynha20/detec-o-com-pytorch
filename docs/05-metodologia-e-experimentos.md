@@ -10,7 +10,7 @@
 - **Meta da linha de base (E1), definida em 2026-12-20:** **PCK@0.1 ≥ 90%** no teste do AP-10K, com vaca não encontrada contando como erro.
   - Conta a média de todos os pontos, sem o pescoço, que os dois datasets marcam em lugares diferentes. O artigo mostra também a nota com ele, o PCK@0.05 e o OKS AP.
   - A meta não muda depois de ver os resultados, e nenhuma foto difícil sai do teste para alcançá-la.
-  - As escolhas (modelo, dados, parâmetros) são feitas na validação. O teste só confirma a versão escolhida.
+  - As escolhas (modelo, dados, parâmetros) são feitas na validação, principalmente na do APTv2, que tem cenas variadas. O teste só confirma a versão escolhida.
   - Ponto de partida (primeiro treino, com as caixas originais): 58,1% no teste e 94,2% na validação.
 
 ## Etapa 2 — Features do andar (álgebra linear)

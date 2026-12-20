@@ -13,7 +13,8 @@ from torchvision.transforms.functional import to_tensor
 class CowPose(Dataset):
     """Cada item é (imagem RGB float em [0, 1], target com todas as vacas da imagem)."""
 
-    def __init__(self, annotations, image_dir):
+    def __init__(self, annotations, image_dir, without_points=False):
+        """without_points: inclui vacas que só têm a caixa. Servem para treinar o detector, mas não para medir a pose."""
         self.image_dir = Path(image_dir)
         coco = COCO(annotations)
         # Só vacas: outras espécies do arquivo (ex.: no AP-10K) são ignoradas.
@@ -25,8 +26,7 @@ class CowPose(Dataset):
         self.anns = {}
         for ann in coco.loadAnns(coco.getAnnIds(catIds=[cow["id"]])):
             _, _, w, h = ann["bbox"]
-            # O Keypoint R-CNN rejeita caixas vazias, e sem pontos visíveis não há o que aprender.
-            if w > 0 and h > 0 and any(ann["keypoints"][2::3]):
+            if w > 0 and h > 0 and (without_points or any(ann["keypoints"][2::3])):  # o Keypoint R-CNN rejeita caixas vazias
                 self.anns.setdefault(ann["image_id"], []).append(ann)
         self.images = coco.loadImgs(sorted(self.anns))
 

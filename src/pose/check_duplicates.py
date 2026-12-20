@@ -14,7 +14,8 @@ from PIL import Image
 
 MOUNT, AP10K = Path("data/raw/mount-cattle"), Path("data/raw/ap-10k")
 SETS = {
-    "treino": (MOUNT / "annotations/train-scene.json", MOUNT / "images"),
+    "treino": ("data/processed/train.json", "data/raw"),
+    "validação APTv2": ("data/processed/val-aptv2.json", "data/raw"),
     "validação": (MOUNT / "annotations/val-scene.json", MOUNT / "images"),
     "teste": (AP10K / "annotations/cow-test.json", AP10K / "data"),
 }
