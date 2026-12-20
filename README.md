@@ -64,7 +64,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Sem GPU em casa? Abra `notebooks/treino_colab.ipynb` no **Google Colab** (GPU gratuita): ele baixa os dados, treina e avalia.
+Sem GPU em casa? `notebooks/treino_kaggle.ipynb` (**Kaggle**, roda em segundo plano) e `notebooks/treino_colab.ipynb` (**Google Colab**) baixam os dados, treinam e avaliam.
 
 Com GPU local, depois de preparar os dados (`docs/04-datasets.md`):
 
