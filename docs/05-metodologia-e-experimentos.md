@@ -42,8 +42,8 @@ A partir dos keypoints de cada quadro:
 
 Implementado em `src/gait/features.py`: ângulo de cada joelho, curvatura do dorso, altura da cabeça, assimetria entre os lados, normalização e PCA. Roda nos clipes do APTv2 com `python -m src.gait.features`.
 
-- **Clipes do APTv2:** 218 vacas em 88 clipes. Amplitude mediana dos joelhos: 38° nas patas da frente e 29° nas de trás. As 3 primeiras direções da PCA explicam 45%, 15% e 10% da variação das poses.
-- **Limites desses clipes:** são 3 s a 5 quadros por segundo, então cada perna dá no máximo um passo. A assimetria entre os lados sai alta até em vacas saudáveis (mediana de 0,47). Dorso e cabeça ficam vazios, porque o APTv2 não marca esses pontos.
+- **Clipes do APTv2:** 218 vacas em 88 clipes. Amplitude mediana dos joelhos (percentis 95 − 5): 29° nas patas da frente e 24° nas de trás. As 3 primeiras direções da PCA explicam 45%, 15% e 10% da variação das poses.
+- **Limites desses clipes:** são 3 s a 5 quadros por segundo, então cada perna dá no máximo um passo. A assimetria entre os lados sai alta até em vacas saudáveis (mediana de 0,51 na frente e 0,35 atrás). Dorso e cabeça ficam vazios, porque o APTv2 não marca esses pontos.
 - **Para medir claudicação:** vídeos de lado, com a vaca andando por pelo menos 3 passos de cada perna, a 25 quadros por segundo ou mais, e a avaliação de alguém dizendo quais vacas mancam.
 
 ## Etapa 3 — Classificação do andar (PyTorch)
@@ -51,6 +51,20 @@ Implementado em `src/gait/features.py`: ângulo de cada joelho, curvatura do dor
 - Entrada: sequência de features (ou keypoints normalizados) ao longo do tempo.
 - Modelos: 1D-CNN ou LSTM pequena; comparar com uma linha de base simples (regressão logística nas features).
 - Métricas: acurácia, F1 e matriz de confusão.
+
+Implementado em `src/gait/lameness.py`, com os clipes de Çevik et al. (2026), ver `04-datasets.md`. Rodar: `python -m src.gait.lameness`.
+
+- **Dados:** 648 clipes de vacas leiteiras andando (293 mancas), de 98 vídeos de três fazendas na Turquia, a ~30 quadros por segundo. Pontos do DeepLabCut, convertidos para os nossos 16 (o focinho faz o papel da cabeça).
+- **Separação:** validação cruzada em 5 partes por vídeo, então nenhum vídeo tem clipes no treino e no teste. A mesma vaca ainda pode aparecer em vídeos diferentes, porque as vacas não foram identificadas.
+- **Teto:** o mesmo avaliador discordou de si mesmo em 16% dos clipes avaliados duas vezes (κ = 0,67). Nenhum modelo deve passar muito de 84% de concordância com essas avaliações.
+
+| Modelo | Acurácia | F1 (manca) | AUC |
+|---|---|---|---|
+| Sempre "saudável" | 54,8% | — | — |
+| Regressão logística nas medidas do andar | 65,2% (64,0–66,7%) | 0,64 | 0,70 |
+| 1D-CNN nas janelas de 64 quadros | 71,4% (70,5–72,7%) | 0,69 | 0,77 |
+
+Média e faixa de 3 divisões diferentes em 5 partes. Na regressão logística, os maiores pesos para "manca" são o dorso arqueado e a amplitude das patas traseiras.
 
 ## Experimentos principais
 

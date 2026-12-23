@@ -81,7 +81,8 @@ def clip_features(sequence, min_frames=5):
     for s, leg in LEGS:
         values = frames[f"{s}_{leg}_knee"]
         enough = np.isfinite(values).sum() >= min_frames
-        result[f"{s}_{leg}_knee_range"] = np.nanmax(values) - np.nanmin(values) if enough else np.nan
+        # Percentis 95 e 5, não máximo e mínimo: um quadro com o ponto errado não muda a amplitude.
+        result[f"{s}_{leg}_knee_range"] = np.subtract(*np.nanpercentile(values, [95, 5])) if enough else np.nan
     for leg in ("front", "hind"):
         left, right = result[f"Left_{leg}_knee_range"], result[f"Right_{leg}_knee_range"]
         result[f"{leg}_asymmetry"] = abs(left - right) / ((left + right) / 2)

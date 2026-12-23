@@ -1,0 +1,45 @@
+{
+  "sempre saudável": {
+    "acurácia": 0.5478395061728395
+  },
+  "regressão logística": {
+    "acurácia": 0.6666666666666666,
+    "F1 (manca)": 0.6435643564356436,
+    "AUC": 0.7041580541268085,
+    "matriz (linhas: real saudável, manca)": [
+      [
+        237,
+        118
+      ],
+      [
+        98,
+        195
+      ]
+    ],
+    "pesos": {
+      "Left_front_knee_range": -0.239,
+      "Right_front_knee_range": 0.088,
+      "Left_hind_knee_range": 0.368,
+      "Right_hind_knee_range": 0.558,
+      "front_asymmetry": -0.055,
+      "hind_asymmetry": 0.122,
+      "back_curvature_mean": 0.384,
+      "head_height_std": 0.157
+    }
+  },
+  "1D-CNN": {
+    "acurácia": 0.7268518518518519,
+    "F1 (manca)": 0.6867256637168142,
+    "AUC": 0.7806037590732104,
+    "matriz (linhas: real saudável, manca)": [
+      [
+        277,
+        78
+      ],
+      [
+        99,
+        194
+      ]
+    ]
+  }
+}
