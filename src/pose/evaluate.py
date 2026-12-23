@@ -119,9 +119,11 @@ if __name__ == "__main__":
     model.load_state_dict(state["model"])
     model.to("cuda" if torch.cuda.is_available() else "cpu")
 
-    metrics = evaluate(dataset, predict(model, dataset))
+    outputs = predict(model, dataset)
+    metrics = evaluate(dataset, outputs)
     text = json.dumps(metrics, indent=2, ensure_ascii=False)
     print(text)
     out = Path(args.checkpoint).parent / f"metricas-{Path(args.annotations).stem}.json"
     out.write_text(text, encoding="utf-8")
+    torch.save(outputs, out.with_name(f"predicoes-{Path(args.annotations).stem}.pt"))  # detecções para o topdown.py
     print("Salvo em", out)

@@ -13,6 +13,22 @@
   - As escolhas (modelo, dados, parâmetros) são feitas na validação, principalmente na do APTv2, que tem cenas variadas. O teste só confirma a versão escolhida.
   - Ponto de partida (primeiro treino, com as caixas originais): 58,1% no teste e 94,2% na validação.
 
+### Resultados da linha de base
+
+PCK@0.1 com todos os pontos. A meta usa a média sem o pescoço, na última coluna.
+
+| Versão | Validação APTv2 | Validação MOUNT-Cattle | Teste AP-10K | Teste sem pescoço |
+|---|---|---|---|---|
+| Keypoint R-CNN, caixas originais | 64,1% | 94,1% | 53,1% | 58,1% |
+| + caixas refeitas pelo detector | — | 94,1% | 63,1% | — |
+| + vacas do APTv2 no treino | 79,6% | 87,7% | 75,3% | 81,3% |
+| HRNet nas vacas recortadas (`topdown.py`) | em treino | | | |
+
+- Com o APTv2, o modelo acha 92,9% das vacas do teste. 86% dos erros que sobram são pontos imprecisos em vacas encontradas, por isso a troca para o HRNet, que marca os pontos num mapa maior.
+- O pescoço erra no teste porque o AP-10K o marca na base, quase no peito, e o modelo aprende a marcação do APTv2, mais acima.
+- Média com a foto espelhada no Keypoint R-CNN: 78,9% na validação do APTv2, contra 79,6% sem ela. Descartada.
+- A queda na validação do MOUNT-Cattle é esperada: o treino não usa mais o pescoço e a base da cauda dele, que são marcados em outro lugar.
+
 ## Etapa 2 — Features do andar (álgebra linear)
 
 A partir dos keypoints de cada quadro:

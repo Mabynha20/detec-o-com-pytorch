@@ -32,12 +32,16 @@ def build_model(num_keypoints, pretrained=True, **kwargs):
     return model
 
 
+def mirrored(names):
+    """Nome de cada ponto no espelho: o lado esquerdo do animal vira o direito."""
+    swap = {"Left": "Right", "Right": "Left"}
+    return ["_".join(swap.get(part, part) for part in name.split("_")) for name in names]
+
+
 def flip(image, target, names):
     """Espelha a imagem. O lado esquerdo do animal vira o direito, então os pontos trocam de lugar."""
     width = image.shape[-1]
-    swap = {"Left": "Right", "Right": "Left"}
-    mirrored = ["_".join(swap.get(part, part) for part in name.split("_")) for name in names]
-    boxes, keypoints = target["boxes"].clone(), target["keypoints"][:, [names.index(n) for n in mirrored]]
+    boxes, keypoints = target["boxes"].clone(), target["keypoints"][:, [names.index(n) for n in mirrored(names)]]
     boxes[:, [0, 2]] = width - boxes[:, [2, 0]]
     keypoints[..., 0] = width - keypoints[..., 0]
     return image.flip(-1), {**target, "boxes": boxes, "keypoints": keypoints}
