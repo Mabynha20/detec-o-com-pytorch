@@ -22,9 +22,10 @@ PCK@0.1 com todos os pontos. A meta usa a média sem o pescoço, na última colu
 | Keypoint R-CNN, caixas originais | 64,1% | 94,1% | 53,1% | 58,1% |
 | + caixas refeitas pelo detector | — | 94,1% | 63,1% | — |
 | + vacas do APTv2 no treino | 79,6% | 87,7% | 75,3% | 81,3% |
-| HRNet nas vacas recortadas (`topdown.py`) | em treino | | | |
+| HRNet nas vacas recortadas (`topdown.py`) | 82,9% | 89,2% | 80,0% | 85,4% |
 
 - Com o APTv2, o modelo acha 92,9% das vacas do teste. 86% dos erros que sobram são pontos imprecisos em vacas encontradas, por isso a troca para o HRNet, que marca os pontos num mapa maior.
+- HRNet: OKS AP 0,474 no teste (0,426 antes) e 0,670 na validação do APTv2 (0,608). Com as caixas anotadas, a validação do APTv2 parou de subir perto de 85% a partir da época 50. A média sem pescoço do HRNet é a média simples dos 13 pontos; no Keypoint R-CNN essa conta dá 81,4%, contra 81,3% pesando pelo número de pontos.
 - O pescoço erra no teste porque o AP-10K o marca na base, quase no peito, e o modelo aprende a marcação do APTv2, mais acima.
 - Média com a foto espelhada no Keypoint R-CNN: 78,9% na validação do APTv2, contra 79,6% sem ela. Descartada.
 - A queda na validação do MOUNT-Cattle é esperada: o treino não usa mais o pescoço e a base da cauda dele, que são marcados em outro lugar.
