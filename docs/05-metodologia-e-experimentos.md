@@ -40,6 +40,12 @@ A partir dos keypoints de cada quadro:
 - **Normalização:** centralizar e escalar a pose (ex.: alinhamento de Procrustes) para comparar animais de tamanhos e distâncias diferentes.
 - **PCA:** reduzir as sequências de pose a poucos componentes e visualizar os padrões de movimento.
 
+Implementado em `src/gait/features.py`: ângulo de cada joelho, curvatura do dorso, altura da cabeça, assimetria entre os lados, normalização e PCA. Roda nos clipes do APTv2 com `python -m src.gait.features`.
+
+- **Clipes do APTv2:** 218 vacas em 88 clipes. Amplitude mediana dos joelhos: 38° nas patas da frente e 29° nas de trás. As 3 primeiras direções da PCA explicam 45%, 15% e 10% da variação das poses.
+- **Limites desses clipes:** são 3 s a 5 quadros por segundo, então cada perna dá no máximo um passo. A assimetria entre os lados sai alta até em vacas saudáveis (mediana de 0,47). Dorso e cabeça ficam vazios, porque o APTv2 não marca esses pontos.
+- **Para medir claudicação:** vídeos de lado, com a vaca andando por pelo menos 3 passos de cada perna, a 25 quadros por segundo ou mais, e a avaliação de alguém dizendo quais vacas mancam.
+
 ## Etapa 3 — Classificação do andar (PyTorch)
 
 - Entrada: sequência de features (ou keypoints normalizados) ao longo do tempo.
