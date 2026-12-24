@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from src.pose.ap10k_to_test import MAPPING
-from src.pose.mix_aptv2 import coco, load, load_mount, split
+from src.pose.mix_aptv2 import LIVESTOCK_POINTS, coco, load, load_livestock, load_mount, split
 from src.pose.yolo_to_coco import KEYPOINTS
 
 NAMES = list(MAPPING)
@@ -46,6 +46,28 @@ class MixAptv2Test(unittest.TestCase):
         self.assertEqual(len(cows), 1)
         visible = cows[0]["keypoints"][2::3]
         self.assertEqual([n for n, v in zip(NAMES, visible) if not v], ["Neck", "Coccyx"])
+
+    def test_livestock_keeps_only_matching_points(self):
+        theirs = ["mouth", "eye", "ear", "neck", "body1", "body2", "body3", "body4", "F", "fl1", "fl2", "fr1", "fr2",
+                  "B", "bl1", "bl2", "br1", "br2"]
+        with tempfile.TemporaryDirectory() as tmp:
+            for g in "ABC":
+                folder = Path(tmp) / g / "annotations"
+                folder.mkdir(parents=True)
+                (folder / "_annotations.coco.json").write_text(json.dumps({
+                    "images": [{"id": 0, "file_name": "x.jpg"}],
+                    "categories": [{"id": 0, "name": "animals"}, {"id": 1, "name": "cattle", "keypoints": theirs}],
+                    "annotations": [{"image_id": 0, "category_id": 1, "bbox": [0, 0, 9, 9],
+                                     "keypoints": [v for j in range(18) for v in (j, 100 + j, 2)]}]}))
+            images = load_livestock(Path(tmp))
+        self.assertEqual([i["file_name"] for i, _ in images], ["A/images/x.jpg", "B/images/x.jpg", "C/images/x.jpg"])
+        points = images[0][1][0]["keypoints"]
+        for j, name in enumerate(NAMES):
+            x, y, v = points[3 * j:3 * j + 3]
+            if name in LIVESTOCK_POINTS:
+                self.assertEqual((x, y, v), (theirs.index(LIVESTOCK_POINTS[name]), 100 + theirs.index(LIVESTOCK_POINTS[name]), 2))
+            else:
+                self.assertEqual(v, 0, name)
 
 
 if __name__ == "__main__":

@@ -9,6 +9,7 @@
 | **MOUNT-Cattle + NWAFU-Cattle** | Só bovinos (leiteiros e de corte, na China), 16 keypoints em COCO, com coluna | Treino do modelo de pose | A página diz MIT, mas o README não define e o artigo aparece como CC BY-NC-SA 4.0: confirmar com os autores | https://huggingface.co/datasets/eelianafang/MOUNT-Cattle |
 | **APTv2** | Vídeos de 30 espécies, com os mesmos 17 pontos do AP-10K. Usamos só `cow`: 1320 fotos de 88 clipes, com várias raças, incluindo zebus com cupim | Treino do modelo de pose, com alguns vídeos só para validação | Apache-2.0 no repositório oficial; os quadros vêm do YouTube | https://github.com/ViTAE-Transformer/APTv2 |
 | **Çevik et al. (2026)** | Pontos de 39 partes do corpo (DeepLabCut) em clipes de vacas leiteiras andando, com a avaliação de claudicação de cada clipe. Sem os vídeos | Etapa 3: classificador de claudicação. Usamos os 648 clipes com fundo preto, os únicos com o vídeo de origem | CC BY 4.0. Citar o artigo (doi:10.1186/s12917-026-06102-6) e o dataset (doi:10.5281/zenodo.24749537) | https://zenodo.org/records/24751533 |
+| **LivestockKeypoints** (só `cattle`) | 888 fotos de vacas andando, de vídeos de fazendas e pastos, 1 vaca por foto, 18 pontos | Treino do modelo de pose, com joelhos, cascos e base da cauda; pescoço e raízes das pernas ficam de fora | CC BY 4.0 ("Yiwei Wang et al., LivestockKeypoints, v1.0") | https://github.com/yww0411/Livestock-keypoint-detection (commit d2fbc81) |
 | AP-10K | Imagens de animais de várias espécies (inclui bovinos) com keypoints no formato COCO | **Só teste final** (categoria `cow`), nunca treino | CC-BY-4.0 no repositório oficial; o MMPose diz "somente uso não comercial" | https://github.com/AlexTheBad/AP-10K |
 | Animal Kingdom | Vídeos de animais com anotações de pose e comportamento | Testes em vídeo / generalização | conferir | buscar "Animal Kingdom dataset CVPR 2022" |
 | Vídeos de bovinos andando | Vídeos públicos para testar o pipeline do andar | Etapas de features e classificação | conferir | a definir |
@@ -30,7 +31,7 @@ Todos os dados convertidos para o **formato COCO keypoints** (JSON com `images`,
 3. Refazer a divisão por cena: `python -m src.pose.split_by_scene`
 4. Refazer as caixas, para cobrirem a vaca inteira: `python -m src.pose.fix_boxes` (baixa um detector de 167 MB; sem GPU leva horas)
 5. Contar: `python -m src.pose.dataset`
-6. Juntar o APTv2 (abaixo).
+6. Juntar o APTv2 e o LivestockKeypoints (abaixo). O `mix_aptv2` baixa os dois.
 7. Depois de montar o teste com o AP-10K (abaixo), conferir se há fotos iguais entre os conjuntos: `python -m src.pose.check_duplicates`
 
 | Divisão por cena (a que usamos) | Imagens | Vacas |
