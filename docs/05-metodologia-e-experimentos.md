@@ -23,13 +23,14 @@ PCK@0.1 com todos os pontos. A meta usa a média sem o pescoço, na última colu
 | + caixas refeitas pelo detector | — | 94,1% | 63,1% | — |
 | + vacas do APTv2 no treino | 79,6% | 87,7% | 75,3% | 81,3% |
 | HRNet nas vacas recortadas (`topdown.py`) | 82,9% | 89,2% | 80,0% | 85,4% |
-| + vacas do LivestockKeypoints no treino | em treino | | | |
+| + vacas do LivestockKeypoints no treino | 83,7% | 89,8% | 80,9% | 87,0% |
 
 - Com o APTv2, o modelo acha 92,9% das vacas do teste. 86% dos erros que sobram são pontos imprecisos em vacas encontradas, por isso a troca para o HRNet, que marca os pontos num mapa maior.
 - HRNet: OKS AP 0,474 no teste (0,426 antes) e 0,670 na validação do APTv2 (0,608). Com as caixas anotadas, a validação do APTv2 parou de subir perto de 85% a partir da época 50. A média sem pescoço do HRNet é a média simples dos 13 pontos; no Keypoint R-CNN essa conta dá 81,4%, contra 81,3% pesando pelo número de pontos.
 - HRNet nas vacas encontradas pelo detector: 87,2% sem pescoço no teste; as vacas não encontradas causam 17% dos erros.
 - Desvio médio do HRNet no teste, fora o pescoço: no máximo 1,7% do maior lado da caixa, em qualquer direção. Não há outra diferença de marcação como a do pescoço; os erros são pontos isolados longe do lugar, e 12% deles caíram no ponto do outro lado.
 - Média do HRNet com o Keypoint R-CNN, peso escolhido na validação do APTv2 (0,9 para o HRNet): 84,1% contra 83,9% na validação e 85,2% contra 85,4% no teste. Descartada.
+- Com o LivestockKeypoints (888 fotos a mais, treino do zero, mesmas caixas do detector): OKS AP 0,475 no teste (0,474 antes) e 0,665 na validação do APTv2 (0,670). O PCK@0.1 subiu nos três conjuntos, mas é um treino só de cada versão, sem repetição com outra semente.
 - LivestockKeypoints: o ponto deles que corresponde a cada ponto nosso foi escolhido medindo o HRNet nas fotos deles (mediana de 1,7% a 2,6% da caixa nos joelhos, cascos e base da cauda). Nenhuma foto é igual ou parecida com as da validação e do teste: a menor distância de dHash é 74 de 256 bits.
 - O pescoço erra no teste porque o AP-10K o marca na base, quase no peito, e o modelo aprende a marcação do APTv2, mais acima.
 - Média com a foto espelhada no Keypoint R-CNN: 78,9% na validação do APTv2, contra 79,6% sem ela. Descartada.
