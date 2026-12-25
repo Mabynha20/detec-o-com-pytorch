@@ -9,3 +9,4 @@ pycocotools
 tqdm
 jupyter
 timm
+transformers

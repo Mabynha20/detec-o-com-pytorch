@@ -24,6 +24,7 @@ PCK@0.1 com todos os pontos. A meta usa a média sem o pescoço, na última colu
 | + vacas do APTv2 no treino | 79,6% | 87,7% | 75,3% | 81,3% |
 | HRNet nas vacas recortadas (`topdown.py`) | 82,9% | 89,2% | 80,0% | 85,4% |
 | + vacas do LivestockKeypoints no treino | 83,7% | 89,8% | 80,9% | 87,0% |
+| + D-FINE no lugar do Keypoint R-CNN para achar as vacas (`detect.py`) | 84,1% | — | 83,9% | **90,0%** |
 
 - Com o APTv2, o modelo acha 92,9% das vacas do teste. 86% dos erros que sobram são pontos imprecisos em vacas encontradas, por isso a troca para o HRNet, que marca os pontos num mapa maior.
 - HRNet: OKS AP 0,474 no teste (0,426 antes) e 0,670 na validação do APTv2 (0,608). Com as caixas anotadas, a validação do APTv2 parou de subir perto de 85% a partir da época 50. A média sem pescoço do HRNet é a média simples dos 13 pontos; no Keypoint R-CNN essa conta dá 81,4%, contra 81,3% pesando pelo número de pontos.
@@ -31,6 +32,11 @@ PCK@0.1 com todos os pontos. A meta usa a média sem o pescoço, na última colu
 - Desvio médio do HRNet no teste, fora o pescoço: no máximo 1,7% do maior lado da caixa, em qualquer direção. Não há outra diferença de marcação como a do pescoço; os erros são pontos isolados longe do lugar, e 12% deles caíram no ponto do outro lado.
 - Média do HRNet com o Keypoint R-CNN, peso escolhido na validação do APTv2 (0,9 para o HRNet): 84,1% contra 83,9% na validação e 85,2% contra 85,4% no teste. Descartada.
 - Com o LivestockKeypoints (888 fotos a mais, treino do zero, mesmas caixas do detector): OKS AP 0,475 no teste (0,474 antes) e 0,665 na validação do APTv2 (0,670). O PCK@0.1 subiu nos três conjuntos, mas é um treino só de cada versão, sem repetição com outra semente.
+- Troca do detector (mesmo HRNet, sem treino novo). Regra fixada antes do teste: melhor AP50 nas 87 fotos com vaca do COCO val2017, sem piorar o PCK na validação do APTv2, onde todos já acham pelo menos 97,9% das vacas. AP50 nas vacas com área de 96² pixels ou mais: D-FINE 0,980, RT-DETRv2 0,960, Faster R-CNN v2 0,944, Keypoint R-CNN 0,761. PCK@0.1 sem pescoço no APTv2: 84,8%, 84,8%, 85,8% e 84,4%. Só o D-FINE foi medido no teste. O MOUNT-Cattle ficou fora da escolha porque as caixas dele foram refeitas com o Faster R-CNN.
+- Vacas achadas no teste: de 222 para 238 de 239. Caixas fora das vacas anotadas, com score de 0,5 ou mais: de 132 para 143; nas 12 fotos olhadas, quase todas são vacas de verdade que o AP-10K não anotou.
+- **A meta foi atingida no limite, não com folga.** A média simples dos 13 pontos é 90,02%; pesando pelo número de pontos, 89,5% (1497 de 1672). Intervalo de 95%, sorteando as fotos do teste: 87,0% a 92,6%. O ganho sobre os 87,0% é de 1,2 a 4,6 pontos. É um treino só do HRNet.
+- O OKS AP no teste caiu de 0,475 para 0,390, embora o OKS médio por vaca tenha subido de 0,662 para 0,693. O AP depende da ordem das notas, e a nota do D-FINE quase não acompanha a qualidade da pose (correlação de 0,09, contra 0,34). Com a nota do artigo do HRNet (caixa vezes confiança dos pontos), o AP seria 0,524, contra 0,501 do detector anterior; essa conta foi feita depois de ver o teste.
+- O D-FINE foi pré-treinado no Objects365 e no COCO. Não foi possível conferir se alguma foto do teste está neles. O nosso treino não tem nenhuma foto do teste.
 - LivestockKeypoints: o ponto deles que corresponde a cada ponto nosso foi escolhido medindo o HRNet nas fotos deles (mediana de 1,7% a 2,6% da caixa nos joelhos, cascos e base da cauda). Nenhuma foto é igual ou parecida com as da validação e do teste: a menor distância de dHash é 74 de 256 bits.
 - O pescoço erra no teste porque o AP-10K o marca na base, quase no peito, e o modelo aprende a marcação do APTv2, mais acima.
 - Média com a foto espelhada no Keypoint R-CNN: 78,9% na validação do APTv2, contra 79,6% sem ela. Descartada.
