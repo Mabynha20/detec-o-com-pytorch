@@ -2,7 +2,7 @@
 
 Projeto de pesquisa em visão computacional para **detectar sinais precoces de claudicação (manqueira) em bovinos a partir de vídeo**, usando **estimativa de pose (keypoints)** em PyTorch e **dados sintéticos gerados no Blender** para compensar a falta de dados reais rotulados.
 
-> Status: em planejamento (dezembro/2026). Primeira meta: resultado preliminar até 18/01/2027.
+> Status (25/12/2026): linha de base com dados reais pronta, com PCK@0.1 de 90,0% no teste (IC 95%: 87,0% a 92,6%; média sem o pescoço). Próximo passo: dados sintéticos no Blender. **Para continuar o projeto, comece por `docs/09-como-continuar.md`.** Primeira meta: resultado preliminar até 18/01/2027.
 
 ## Pergunta de pesquisa
 
@@ -39,7 +39,8 @@ Os dados sintéticos do Blender entram na etapa [1], como pré-treino ou complem
 │   ├── 05-metodologia-e-experimentos.md
 │   ├── 06-referencias.md
 │   ├── 07-guia-de-estudos.md
-│   └── 08-diario-de-bordo.md
+│   ├── 08-diario-de-bordo.md
+│   └── 09-como-continuar.md
 ├── data/                  ← dados (NÃO vão para o GitHub, ver .gitignore)
 │   ├── raw/               ← dados originais baixados
 │   ├── processed/         ← dados tratados
@@ -57,14 +58,21 @@ Os dados sintéticos do Blender entram na etapa [1], como pré-treino ou complem
 ## Como começar
 
 ```bash
-git clone <URL-DO-REPOSITORIO>
-cd pose-claudicacao-bovinos
+git clone https://github.com/Mabynha20/detec-o-com-pytorch.git
+cd detec-o-com-pytorch
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Sem GPU em casa? Use o **Google Colab** (GPU gratuita) para os treinos e mantenha o código aqui no repositório.
+Sem GPU em casa? `notebooks/treino_kaggle.ipynb` (**Kaggle**, roda em segundo plano) e `notebooks/treino_colab.ipynb` (**Google Colab**) baixam os dados, treinam e avaliam.
+
+Com GPU local, depois de preparar os dados (`docs/04-datasets.md`):
+
+```bash
+python -m src.pose.train --out experiments/E1-real
+python -m src.pose.evaluate experiments/E1-real/last.pt
+```
 
 ## Equipe
 

@@ -8,3 +8,5 @@ scikit-learn
 pycocotools
 tqdm
 jupyter
+timm
+transformers

@@ -9,7 +9,7 @@ Proposta inicial para editar juntos. A ideia é cada pessoa ser "dona" de uma fr
 | Avaliação (PCK/OKS) | Amabilly | Gabryel | script de avaliação |
 | Organização do repositório, ambiente e boas práticas | Gabryel | — | `requirements.txt`, estrutura, revisão de PRs |
 | Pipeline de dados (download, conversão de formatos) | Gabryel | Amabilly | `src/synthetic/`, scripts em `data/` |
-| Geração de dados sintéticos no Blender | A definir | — | `blender/` + imagens em `data/synthetic/` |
+| Geração de dados sintéticos no Blender | Gabryel (a confirmar) | — | `blender/` + imagens em `data/synthetic/` |
 | Features do andar e classificador | Amabilly | Gabryel | `src/gait/` |
 | Escrita do artigo | Amabilly | Gabryel | `paper/` |
 

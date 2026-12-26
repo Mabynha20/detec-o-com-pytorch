@@ -1,0 +1,40 @@
+{
+  "imagens": 240,
+  "vacas": 332,
+  "OKS_AP": 0.6611366862863927,
+  "OKS_AP50": 0.8902595444993449,
+  "PCK@0.05": 0.6901338696479797,
+  "PCK@0.05_por_ponto": {
+    "Neck": 0.3400000035762787,
+    "Right_front_leg_root": 0.6644067764282227,
+    "Right_front_knee": 0.7689769268035889,
+    "Right_front_hoof": 0.810169517993927,
+    "Left_front_leg_root": 0.6612377762794495,
+    "Left_front_knee": 0.7687296271324158,
+    "Left_front_hoof": 0.8122866749763489,
+    "Coccyx": 0.7455830574035645,
+    "Right_hind_leg_root": 0.5532786846160889,
+    "Right_hind_knee": 0.7167832255363464,
+    "Right_hind_hoof": 0.7198581695556641,
+    "Left_hind_leg_root": 0.5328466892242432,
+    "Left_hind_knee": 0.751748263835907,
+    "Left_hind_hoof": 0.7956989407539368
+  },
+  "PCK@0.1": 0.840604841709137,
+  "PCK@0.1_por_ponto": {
+    "Neck": 0.7366666793823242,
+    "Right_front_leg_root": 0.8508474826812744,
+    "Right_front_knee": 0.8547855019569397,
+    "Right_front_hoof": 0.8813559412956238,
+    "Left_front_leg_root": 0.8501628637313843,
+    "Left_front_knee": 0.8827361464500427,
+    "Left_front_hoof": 0.8600682616233826,
+    "Coccyx": 0.8551236987113953,
+    "Right_hind_leg_root": 0.7663934230804443,
+    "Right_hind_knee": 0.8356643319129944,
+    "Right_hind_hoof": 0.7943262457847595,
+    "Left_hind_leg_root": 0.8467153310775757,
+    "Left_hind_knee": 0.867132842540741,
+    "Left_hind_hoof": 0.8745519518852234
+  }
+}
