@@ -11,6 +11,7 @@
 | **Çevik et al. (2026)** | Pontos de 39 partes do corpo (DeepLabCut) em clipes de vacas leiteiras andando, com a avaliação de claudicação de cada clipe. Sem os vídeos | Etapa 3: classificador de claudicação. Usamos os 648 clipes com fundo preto, os únicos com o vídeo de origem | CC BY 4.0. Citar o artigo (doi:10.1186/s12917-026-06102-6) e o dataset (doi:10.5281/zenodo.24749537) | https://zenodo.org/records/24751533 |
 | **LivestockKeypoints** (só `cattle`) | 888 fotos de vacas andando, de vídeos de fazendas e pastos, 1 vaca por foto, 18 pontos | Treino do modelo de pose, com joelhos, cascos e base da cauda; pescoço e raízes das pernas ficam de fora | CC BY 4.0 ("Yiwei Wang et al., LivestockKeypoints, v1.0") | https://github.com/yww0411/Livestock-keypoint-detection (commit d2fbc81) |
 | AP-10K | Imagens de animais de várias espécies (inclui bovinos) com keypoints no formato COCO | **Só teste final** (categoria `cow`), nunca treino | CC-BY-4.0 no repositório oficial; o MMPose diz "somente uso não comercial" | https://github.com/AlexTheBad/AP-10K |
+| COCO val2017 (só `cow`) | 87 fotos, só com caixas | Escolha do detector; nunca treino | Anotações CC BY 4.0; as fotos são do Flickr, cada uma com a sua licença | https://cocodataset.org |
 | Animal Kingdom | Vídeos de animais com anotações de pose e comportamento | Testes em vídeo / generalização | conferir | buscar "Animal Kingdom dataset CVPR 2022" |
 | Vídeos de bovinos andando | Vídeos públicos para testar o pipeline do andar | Etapas de features e classificação | conferir | a definir |
 
@@ -56,6 +57,7 @@ Cuidados:
 | Conjunto | Imagens | Vacas com pontos |
 |---|---|---|
 | Treino: MOUNT-Cattle + APTv2 | 4934 | 6532 |
+| Treino completo, com o LivestockKeypoints (`train.json`) | 5822 | 7420 |
 | Validação do APTv2 | 240 | 332 |
 
 - **Validação por vídeo:** quadros do mesmo vídeo ficam todos do mesmo lado.
