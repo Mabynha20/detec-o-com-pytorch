@@ -2,7 +2,7 @@
 
 Projeto de pesquisa em visão computacional para **detectar sinais precoces de claudicação (manqueira) em bovinos a partir de vídeo**, usando **estimativa de pose (keypoints)** em PyTorch e **dados sintéticos gerados no Blender** para compensar a falta de dados reais rotulados.
 
-> Status (25/12/2026): linha de base com dados reais pronta, com PCK@0.1 de 90,0% no teste (IC 95%: 87,0% a 92,6%; média sem o pescoço). Próximo passo: dados sintéticos no Blender. **Para continuar o projeto, comece por `docs/09-como-continuar.md`.** Primeira meta: resultado preliminar até 18/01/2027.
+> Status (28/12/2026): linha de base com dados reais pronta, com PCK@0.1 de 90,0% no teste (IC 95%: 87,0% a 92,6%; média sem o pescoço). Vacas sintéticas prontas; só com elas, 37,7%. Próximo passo: sintético + real (E3 a E7). **Para continuar o projeto, comece por `docs/09-como-continuar.md`.** Primeira meta: resultado preliminar até 18/01/2027.
 
 ## Pergunta de pesquisa
 
@@ -40,7 +40,8 @@ Os dados sintéticos do Blender entram na etapa [1], como pré-treino ou complem
 │   ├── 06-referencias.md
 │   ├── 07-guia-de-estudos.md
 │   ├── 08-diario-de-bordo.md
-│   └── 09-como-continuar.md
+│   ├── 09-como-continuar.md
+│   └── 10-metas-sintetico.md
 ├── data/                  ← dados (NÃO vão para o GitHub, ver .gitignore)
 │   ├── raw/               ← dados originais baixados
 │   ├── processed/         ← dados tratados

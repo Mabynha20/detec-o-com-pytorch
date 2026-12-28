@@ -21,8 +21,8 @@ Prazo da inscrição na IC do ITA: **18/01/2027**. Marque `[x]` quando concluir.
 
 - [ ] Aplicar o modelo em vídeos e salvar os keypoints por quadro
 - [x] Calcular features do andar (ângulos, curvatura do dorso, balanço da cabeça)
-- [ ] Blender: modelo 3D de bovino com esqueleto, animação de caminhada, render com keypoints
-- [ ] Converter os dados sintéticos para o mesmo formato do AP-10K
+- [x] Blender: modelo 3D de bovino com esqueleto, animação de caminhada, render com keypoints
+- [x] Converter os dados sintéticos para o mesmo formato do AP-10K
 
 ## Semana 4 — 11/01 a 18/01: Comparação e entrega
 

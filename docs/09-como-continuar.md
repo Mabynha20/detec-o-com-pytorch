@@ -1,6 +1,6 @@
 # 09 — Como continuar
 
-Ponto de partida para quem assume o projeto agora. Situação em 25/12/2026.
+Ponto de partida para quem assume o projeto agora. Situação em 28/12/2026.
 
 ## Onde estamos
 
@@ -9,7 +9,9 @@ Ponto de partida para quem assume o projeto agora. Situação em 25/12/2026.
 | 1. Pose (E1, só dados reais) | Pronta: **90,0%** de PCK@0.1 sem pescoço no teste (IC 95%: 87,0% a 92,6%) |
 | 2. Medidas do andar | Pronta: `src/gait/features.py` |
 | 3. Classificador de claudicação | Primeira versão: 71,4% de acurácia (o teto estimado é ~84%) |
-| **Blender (E2 a E5)** | **Não começou. É o próximo passo** |
+| 4. Vacas sintéticas (`blender/README.md`) | Prontas: 2.000 fotos anotadas |
+| 5. E2, só sintético | Pronto: 37,7% no teste (IC 95%: 32,2% a 43,3%) |
+| **6. E3 a E7, sintético + real** | **Notebooks prontos, sem resultados. É o próximo passo** |
 
 O modelo tem duas partes: o D-FINE acha as vacas (`src/pose/detect.py`) e o HRNet marca os pontos em cada uma (`src/pose/topdown.py`).
 
@@ -39,14 +41,12 @@ python -m experiments.E1-dfine.intervalo experiments/E1-hrnet-lk/last.pt experim
 
 O resultado esperado está em `experiments/E1-dfine/metricas-cow-test.json`.
 
-## Próximo passo: Blender
+## Próximo passo: E3 a E7
 
-1. Achar um modelo 3D de vaca com esqueleto, gratuito e com licença que permita uso em pesquisa. Anotar a licença em `04-datasets.md`.
-2. Animar a caminhada normal e a mancando.
-3. Escrever o script `bpy` em `blender/`: renderizar variando câmera, luz, fundo e pelagem, e projetar os ossos na imagem para obter os pontos.
-4. Salvar em COCO, com os 16 pontos na ordem de `04-datasets.md`. O pescoço e a base da cauda devem ficar onde o APTv2 os marca.
-5. Olhar as imagens com os pontos desenhados antes de treinar.
-6. Rodar os experimentos E2 a E6, com o mesmo teste e o mesmo detector do E1. Usar uma pasta nova em `--out`, para não continuar o treino do E1.
+1. Gerar as vacas sintéticas (`blender/README.md`) e rodar `notebooks/treino_e2_sintetico_kaggle.ipynb`, ou pedir a Gabryel o modelo do E2 (`E2-sintetico/last.pt`).
+2. Rodar no Kaggle, com a saída do E2 como entrada: `treino_e3_e6_10pct_kaggle.ipynb`, `treino_e7_e6_100pct_kaggle.ipynb`, `treino_e4_e6_25pct_kaggle.ipynb` e `treino_e5_e6_50pct_kaggle.ipynb`.
+3. Comparar com as metas de `10-metas-sintetico.md`, que não mudam depois dos resultados.
+4. Repetir com as sementes 1 e 2 (`SEED`, na primeira célula de código).
 
 ## Pendências
 

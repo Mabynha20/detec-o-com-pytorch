@@ -24,3 +24,9 @@ Registro curto do que foi feito, decidido e aprendido. Ajuda a escrever o artigo
 - Decisão: o detector foi escolhido na validação, com a regra fixada antes de olhar o teste.
 - Problema / dúvida: a meta foi atingida no limite (IC 95%: 87,0% a 92,6%), e o OKS AP caiu de 0,475 para 0,390.
 - Próximo passo: Blender, provavelmente com o Gabryel. Ver `09-como-continuar.md`.
+
+### 2026-12-28 — Gabryel
+- Feito: modelo 3D com esqueleto refeito, caminhada normal e mancando, 2.000 vacas sintéticas anotadas e E2 (só sintético): 37,7% no teste.
+- Decisão: metas do E3 ao E7 fixadas antes dos resultados (`10-metas-sintetico.md`). A principal é passar dos 90,0% do E1 com sintético + 100% real.
+- Problema / dúvida: todas as vacas vêm de um único modelo 3D, e a manqueira das patas da frente não foi calibrada com vacas reais.
+- Próximo passo: rodar os notebooks do E3 ao E7 e repetir com outras sementes.

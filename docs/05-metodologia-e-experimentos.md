@@ -89,6 +89,27 @@ Média e faixa de 3 divisões diferentes em 5 partes. Na regressão logística, 
 | E4 | Pré-treino sintético + 25% real | real | H1/H2 |
 | E5 | Pré-treino sintético + 50% real | real | H1/H2 |
 | E6 | Só 10% / 25% / 50% real | real | Comparação justa com E3–E5 |
+| E7 | Pré-treino sintético + 100% real, contra o mesmo treino sem sintético | real | Meta principal (`10-metas-sintetico.md`) |
+
+### Resultado do E2 (só sintético)
+
+PCK@0.1 sem o pescoço, com as caixas do D-FINE. Um treino só, com 2.000 vacas sintéticas (`notebooks/treino_e2_sintetico_kaggle.ipynb`).
+
+| | Validação APTv2 | Validação MOUNT-Cattle (também sem a base da cauda) | Teste AP-10K |
+|---|---|---|---|
+| E1, só real | 84,8% | não medido | 90,0% |
+| E2, só sintético | 43,7% | 60,0% | **37,7%** (IC 95%: 32,2% a 43,3%) |
+
+- Só com imagens sintéticas o modelo fica longe do E1. Parte da diferença é quantidade: o E1 teve cerca de 3,7 vezes mais passos de treino.
+- Pesando pelo número de pontos, 37,9% no teste (633 de 1672). O pior ponto é o casco traseiro esquerdo (24,5%) e o melhor, a base da cauda (55,7%).
+- Nenhuma foto se repete entre treino, validação e teste.
+
+### Como o E3 ao E7 comparam
+
+- Cada notebook treina dois modelos com as mesmas fotos reais: um parte do E2 e o outro, do ImageNet. A única diferença é o ponto de partida.
+- O sorteio das fotos reais é por cena, dentro de cada dataset, e os 10% estão contidos nos 25% e nos 50%. Cenas com mais de 21 fotos entram só na porcentagem do experimento, porque uma do MOUNT-Cattle tem 930. Essa regra foi fixada antes de qualquer resultado do E3 em diante.
+- As fotos se repetem até igualar o número de passos do E1.
+- A diferença entre os dois modelos sai com intervalo de 95%, sorteando vídeos no APTv2 e fotos nos outros.
 
 ## Boas práticas
 

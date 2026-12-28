@@ -19,7 +19,9 @@
 
 | Conjunto | Como é gerado | Keypoints | Pasta |
 |---|---|---|---|
-| Bovino sintético v1 | Modelo 3D com esqueleto no Blender, animação de caminhada normal e alterada, variação de câmera, luz e fundo | Projeção 3D → 2D dos ossos do esqueleto (automática) | `data/synthetic/` |
+| Bovino sintético v1 | 2.000 fotos de 2.000 vacas, de um modelo 3D no Blender (`blender/README.md`), com caminhada normal e mancando e variação de corpo, pelagem, câmera, luz e fundo | Projeção 3D → 2D de pontos presos ao esqueleto (automática) | `data/synthetic/` |
+
+O modelo 3D é uma adaptação de "Cow Idle", de kenchoo, sob CC BY 4.0. Créditos completos em `blender/CREDITOS.md`.
 
 ## Formato padrão
 
