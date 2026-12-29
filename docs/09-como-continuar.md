@@ -1,6 +1,6 @@
 # 09 — Como continuar
 
-Ponto de partida para quem assume o projeto agora. Situação em 28/12/2026.
+Ponto de partida para quem assume o projeto agora. Situação em 29/12/2026.
 
 ## Onde estamos
 
@@ -11,7 +11,8 @@ Ponto de partida para quem assume o projeto agora. Situação em 28/12/2026.
 | 3. Classificador de claudicação | Primeira versão: 71,4% de acurácia (o teto estimado é ~84%) |
 | 4. Vacas sintéticas (`blender/README.md`) | Prontas: 2.000 fotos anotadas |
 | 5. E2, só sintético | Pronto: 37,7% no teste (IC 95%: 32,2% a 43,3%) |
-| **6. E3 a E7, sintético + real** | **Notebooks prontos, sem resultados. É o próximo passo** |
+| 6. E3 a E5, sintético + 10%, 25% e 50% real | Prontos, com 1 semente (`11-resumo-sintetico.md`) |
+| **7. E7, sintético + 100% real** | **Sementes 0 e 1 prontas. Falta a semente 2** |
 
 O modelo tem duas partes: o D-FINE acha as vacas (`src/pose/detect.py`) e o HRNet marca os pontos em cada uma (`src/pose/topdown.py`).
 
@@ -46,11 +47,11 @@ O resultado esperado está em `experiments/E1-dfine/metricas-cow-test.json`.
 1. Gerar as vacas sintéticas (`blender/README.md`) e rodar `notebooks/treino_e2_sintetico_kaggle.ipynb`, ou pedir a Gabryel o modelo do E2 (`E2-sintetico/last.pt`).
 2. Rodar no Kaggle, com a saída do E2 como entrada: `treino_e3_e6_10pct_kaggle.ipynb`, `treino_e7_e6_100pct_kaggle.ipynb`, `treino_e4_e6_25pct_kaggle.ipynb` e `treino_e5_e6_50pct_kaggle.ipynb`.
 3. Comparar com as metas de `10-metas-sintetico.md`, que não mudam depois dos resultados.
-4. Repetir com as sementes 1 e 2 (`SEED`, na primeira célula de código).
+4. Repetir com as sementes 1 e 2 (`SEED`, na primeira célula de código). A semente 0 está pronta em todos, e a 1, só no E7.
 
 ## Pendências
 
-- Repetir o treino do E1 com outras sementes. Hoje é um treino só, e diferenças pequenas entre experimentos podem ser sorte.
+- O treino do E1 foi repetido com as sementes 0 e 1, dentro do E7: 87,6% e 89,9% no teste. Diferenças de até uns 2 pontos entre experimentos podem ser sorte.
 - Confirmar a licença do MOUNT-Cattle com os autores antes de publicar o modelo.
 - Conferir se o D-FINE viu alguma foto do teste no pré-treino.
 - Medir o D-FINE na validação do MOUNT-Cattle.
