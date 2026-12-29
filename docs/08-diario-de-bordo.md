@@ -30,3 +30,9 @@ Registro curto do que foi feito, decidido e aprendido. Ajuda a escrever o artigo
 - Decisão: metas do E3 ao E7 fixadas antes dos resultados (`10-metas-sintetico.md`). A principal é passar dos 90,0% do E1 com sintético + 100% real.
 - Problema / dúvida: todas as vacas vêm de um único modelo 3D, e a manqueira das patas da frente não foi calibrada com vacas reais.
 - Próximo passo: rodar os notebooks do E3 ao E7 e repetir com outras sementes.
+
+### 2026-12-29 — Gabryel
+- Feito: E3, E4 e E5 (semente 0) e E7 (sementes 0 e 1). Resumo em `11-resumo-sintetico.md`.
+- Decisão: usar só recursos gratuitos e, a pedido da Amabilly, melhorar as vacas do Blender.
+- Problema / dúvida: o ganho do E7 na semente 0 (+2,1) não se repetiu na semente 1 (-0,5).
+- Próximo passo: vacas sintéticas v2, comparadas com as atuais só na validação do APTv2.

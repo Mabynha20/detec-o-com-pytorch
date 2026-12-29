@@ -111,6 +111,20 @@ PCK@0.1 sem o pescoço, com as caixas do D-FINE. Um treino só, com 2.000 vacas 
 - As fotos se repetem até igualar o número de passos do E1.
 - A diferença entre os dois modelos sai com intervalo de 95%, sorteando vídeos no APTv2 e fotos nos outros.
 
+### Resultados do E3 ao E7
+
+PCK@0.1 sem o pescoço no teste do AP-10K, com as caixas do D-FINE. Tabela da validação, metas e ressalvas em `11-resumo-sintetico.md`.
+
+| Experimento | Semente | Com sintético | Só real | Diferença (IC 95%) |
+|---|---|---|---|---|
+| E3, 10% real | 0 | 76,5% | 73,8% | +2,7 (-0,9 a +6,1) |
+| E4, 25% real | 0 | 84,8% | 80,7% | **+4,1 (+1,7 a +6,8)** |
+| E5, 50% real | 0 | 86,4% | 86,0% | +0,4 (-1,7 a +2,5) |
+| E7, 100% real | 0 | 89,7% | 87,6% | +2,1 (+0,3 a +3,9) |
+| E7, 100% real | 1 | 89,4% | 89,9% | -0,5 (-1,9 a +0,9) |
+
+- O ganho do E7 na semente 0 não se repetiu na semente 1. O E3, o E4 e o E5 têm uma semente só.
+
 ## Boas práticas
 
 - Fixar a semente aleatória (`torch.manual_seed`) e registrar a versão das bibliotecas.
