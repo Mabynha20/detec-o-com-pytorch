@@ -11,6 +11,13 @@ bash gerar_lote.sh ../data/synthetic/lote-2000 2000 1
 python juntar_partes.py ../data/synthetic/lote-2000 2000
 ```
 
+Para a **versão 2** (posturas, rebanho, capim e câmera variada, ver `docs/13-sinteticas-v2.md`), acrescentar `2` no fim e usar outra semente:
+
+```bash
+bash gerar_lote.sh ../data/synthetic/lote-v2-2000 2000 2 2
+python juntar_partes.py ../data/synthetic/lote-v2-2000 2000
+```
+
 O primeiro comando usa 2 processos e, se parar, continua das partes prontas. A mesma semente repete o mesmo lote.
 
 ## Arquivos
@@ -20,6 +27,7 @@ O primeiro comando usa 2 processos e, se parar, continua das partes prontas. A m
 | `cow-caminhada-calibrada.blend` | Modelo pronto, com a caminhada normal |
 | `gerar_sinteticas.py` | Sorteia câmera, luz, chão e fundo, renderiza e anota |
 | `variacoes.py` | Sorteia corpo, pelagem e a pata que manca |
+| `versao2.py` | O que a versão 2 acrescenta: posturas, rebanho, cenário, câmera e defeitos de foto |
 | `caminhada_mancando.py` | Refaz a caminhada, normal ou mancando |
 | `pontos16.py` | Define onde fica cada um dos 16 pontos |
 | `gerar_lote.sh`, `juntar_partes.py` | Geram um lote grande em partes e juntam as anotações |

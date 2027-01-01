@@ -7,6 +7,7 @@ Cada vaca sorteia corpo, manchas, postura e pata que manca (variacoes.py); cada 
 quadro da passada e cerca na frente. A mesma semente repete o mesmo lote. "vaca" no json identifica o animal: para
 separar os dados, use esse campo, não a foto.
 Visibilidade: 2 = visível, 1 = escondido atrás de algo, 0 = fora da foto.
+--versao 2 (versao2.py) acrescenta posturas, rebanho, capim, câmera em volta da vaca e defeitos de foto. A 1 é a do E2.
 --conferir grava também a máscara da vaca e uma foto só com os pontos, para testar as anotações.
 """
 import argparse
@@ -24,6 +25,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pontos16  # noqa: E402
 import variacoes  # noqa: E402
+import versao2  # noqa: E402
 
 LARGURA, ALTURA = 960, 640
 # Quanto pode haver de corpo entre a câmera e o ponto (m) e ele ainda contar como visível: os pontos ficam dentro da perna.
@@ -179,6 +181,17 @@ def anotar(cena, cam, malha, vazios):
     return [round(v, 2) for v in (x0, y0, x1 - x0, y1 - y0)], pontos
 
 
+def enquadrar(r, cena, cam, malha, vazios, lado):
+    """Sorteia a câmera da versão 2 até sobrarem pelo menos 8 pontos dentro da foto, 5 deles à vista."""
+    for _ in range(50):
+        info = versao2.por_camera(r, cena, cam, lado)
+        bpy.context.view_layer.update()
+        vistos = anotar(cena, cam, malha, vazios)[1][2::3]
+        if sum(v > 0 for v in vistos) >= 8 and vistos.count(2) >= 5:
+            return info
+    raise SystemExit("Não achou enquadramento com 8 pontos")
+
+
 def conferir(cena, col, malha, vazios, pasta, nome):
     """Máscara da vaca e bolinhas nos 16 pontos, feitas pelo próprio render, para comparar com as anotações."""
     motor, transp, vista = cena.render.engine, cena.render.film_transparent, cena.view_settings.view_transform
@@ -227,25 +240,38 @@ def main():
     p.add_argument("--parte", action="store_true", help="grava parte_NNNNN.json, para juntar_partes.py")
     p.add_argument("--semente", type=int, default=0)
     p.add_argument("--conferir", type=int, default=0, help="confere a primeira foto das primeiras N vacas")
+    p.add_argument("--versao", type=int, choices=(1, 2), default=1)
+    p.add_argument("--rascunho", action="store_true", help="metade do tamanho e menos amostras, só para olhar")
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
     saida = Path(a.saida).resolve()
     (saida / "imagens").mkdir(parents=True, exist_ok=True)
     if a.conferir:
         (saida / "conferencia").mkdir(exist_ok=True)
+    if a.versao == 2 and a.fotos != 1:
+        p.error("a versão 2 faz uma foto por vaca")
     imagens, anotacoes = [], []
     for k in range(a.inicio, a.inicio + a.vacas):
         r = random.Random(f"{a.semente}-vaca-{k}")
         bpy.ops.wm.open_mainfile(filepath=str(Path(a.modelo).resolve()), use_scripts=False)
         cena = bpy.context.scene
         arm, malha = bpy.data.objects["Vaca_esqueleto"], bpy.data.objects["Vaca_malha"]
+        rebanho, pose = [], None
+        if a.versao == 2:
+            rebanho = versao2.criar_rebanho(r, arm, malha)
+            pose = versao2.sortear_postura(r)
         pata, intensidade = sortear_manqueira(r)
+        if pose and pose["postura"] != "andando":  # parada ou pastando não dá para dizer que manca
+            pata, intensidade = None, 0.0
         postura = round(r.uniform(-10, 12), 1)
         variacoes.animar(variacoes.manqueira(pata, intensidade), postura)
-        corpo = variacoes.sortear_corpo(r)
+        corpo = (versao2 if a.versao == 2 else variacoes).sortear_corpo(r)
         variacoes.aplicar_corpo(arm, malha, corpo)
         vaca = {"vaca": f"{a.semente:03d}-{k:05d}", "manca": pata, "intensidade": intensidade,
                 "manqueira_calibrada": not (pata or "").startswith("dianteira"), "postura_pescoco": postura, "corpo": corpo,
                 **variacoes.aplicar_manchas(malha, r, corpo["tipo"])}
+        if a.versao == 2:
+            vaca |= pose
+            versao2.pintar_ubere(malha, r, corpo["tipo"])
         vazios = pontos16.marcar(arm, malha)
         col = bpy.data.collections.new("cena")
         cena.collection.children.link(col)
@@ -255,13 +281,22 @@ def main():
         cena.eevee.taa_render_samples = 32
         cena.eevee.use_raytracing = True
         cena.render.resolution_x, cena.render.resolution_y, cena.render.resolution_percentage = LARGURA, ALTURA, 100
+        if a.rascunho:
+            cena.eevee.taa_render_samples, cena.render.resolution_percentage = 8, 50
         for f in range(a.fotos):
             r = random.Random(f"{a.semente}-vaca-{k}-foto-{f}")
             nome, numero = f"sint_{a.semente:03d}_{k:05d}_{f:02d}", k * a.fotos + f + 1
             quadro = r.randint(1, int(arm["quadros_por_passada"]))
             cena.frame_set(quadro)
             lado, info = montar_cena(r, cena, col)
-            info |= por_camera(r, cena, cam, lado)
+            if a.versao == 2:
+                versao2.aplicar_postura(arm, quadro, pose)
+                camera = enquadrar(r, cena, cam, malha, vazios, lado)
+                info |= camera
+                versao2.enriquecer(r, col, cam, lado, info, caixa, novo_material)
+                info["companhia"] = versao2.espalhar_rebanho(r, rebanho, col, cam)
+            else:
+                info |= por_camera(r, cena, cam, lado)
             cena.view_settings.exposure = r.uniform(-.1, .7)
             bpy.context.view_layer.update()
             caixa_vaca, pontos = anotar(cena, cam, malha, vazios)
@@ -271,7 +306,13 @@ def main():
             cena.render.image_settings.file_format, cena.render.image_settings.color_mode = "JPEG", "RGB"
             cena.render.image_settings.quality = r.randint(75, 95)
             cena.render.filepath = str(saida / "imagens" / f"{nome}.jpg")
-            bpy.ops.render.render(write_still=True)
+            if a.versao == 2:
+                png = saida / "imagens" / f"{nome}.png"
+                cena.render.image_settings.file_format, cena.render.filepath = "PNG", str(png)
+                bpy.ops.render.render(write_still=True)
+                versao2.salvar_foto(png, png.with_suffix(".jpg"), r)
+            else:
+                bpy.ops.render.render(write_still=True)
             imagens.append({"id": numero, "file_name": f"imagens/{nome}.jpg", "width": LARGURA, "height": ALTURA,
                             "quadro": quadro, **vaca, **info})
             anotacoes.append({"id": numero, "image_id": numero, "category_id": 1, "iscrowd": 0, "bbox": caixa_vaca,
@@ -283,7 +324,8 @@ def main():
     arquivo = saida / (f"parte_{a.inicio:05d}.json" if a.inicio or a.parte else "anotacoes.json")
     temporario = arquivo.with_suffix(".tmp")
     temporario.write_text(json.dumps({
-        "info": {"description": "Vacas sintéticas, só para treino", "semente": a.semente, "creditos": "ver CREDITOS.md"},
+        "info": {"description": "Vacas sintéticas, só para treino", "semente": a.semente,
+                 **({"versao": 2} if a.versao == 2 else {}), "creditos": "ver CREDITOS.md"},
         "images": imagens, "annotations": anotacoes,
         "categories": [{"id": 1, "name": "cow", "keypoints": pontos16.NOMES}]}, ensure_ascii=False), encoding="utf-8")
     temporario.replace(arquivo)
